@@ -8,3 +8,17 @@
     <h1>Das Coding Projekt</h1>
   </body>
 </html>
+<h1>Probiere hier deine Programmierkentnisse:</h1>
+<textarea id="editor" rows="10" cols="40"
+  placeholder="Schreibe hier deinen HTML-Code"></textarea>
+
+<iframe id="vorschau" sandbox></iframe>
+
+<script>
+  const editor = document.getElementById("editor");
+  const vorschau = document.getElementById("vorschau");
+
+  editor.addEventListener("input", function () {
+    vorschau.srcdoc = editor.value;
+  });
+</script>
