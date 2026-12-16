@@ -1,24 +1,215 @@
 <!DOCTYPE html>
 <html lang="de">
-  <head>
-    <title>Das Coding Projekt</title></head><body><header><img src="IMG_0256.jpeg"
-       alt="Logo des Coding Projekts"
-       style="width: 1cm; height: 1cm; object-fit: cover;">
-</header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Das Coding Projekt</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: #f3f5f9;
+      color: #222;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header img {
+      width: 1cm;
+      height: 1cm;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 28px;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    .arbeitsbereich {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .bereich {
+      flex: 1 1 300px;
+      min-width: 0;
+    }
+
+    .beschriftung {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    textarea,
+    iframe {
+      display: block;
+      width: 100%;
+      height: 350px;
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      background: white;
+    }
+
+    textarea {
+      padding: 12px;
+      font-family: monospace;
+      font-size: 15px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #2459c4;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #194393;
+    }
+
+    button:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #e99c00;
+      outline-offset: 3px;
+    }
+
+    .hinweis {
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img
+      src="IMG_0256.jpeg"
+      alt="Logo des Coding Projekts"
+    >
     <h1>Das Coding Projekt</h1>
-  </body>
+  </header>
+
+  <main>
+    <h2>Probiere hier deine Programmierkenntnisse:</h2>
+
+    <div class="arbeitsbereich">
+      <div class="bereich">
+        <label for="editor" class="beschriftung">
+          Dein HTML-Code:
+        </label>
+
+        <textarea
+          id="editor"
+          spellcheck="false"
+          placeholder="Schreibe hier deinen HTML-Code"
+        >&lt;!DOCTYPE html&gt;
+&lt;html lang="de"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Meine erste Seite&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Meine erste Seite&lt;/h1&gt;
+  &lt;p&gt;Ich lerne HTML und baue meine eigene Webseite.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+      </div>
+
+      <div class="bereich">
+        <span class="beschriftung">Live-Vorschau:</span>
+
+        <iframe
+          id="vorschau"
+          title="Vorschau deines HTML-Codes"
+          sandbox
+        ></iframe>
+      </div>
+    </div>
+
+    <button type="button" id="download">
+      index.html herunterladen
+    </button>
+
+    <p class="hinweis">
+      Der Download speichert den Inhalt des Editors,
+      nicht diese Editor-Webseite.
+      Bilder und andere externe Dateien werden nicht mit heruntergeladen.
+    </p>
+
+    <p class="hinweis">
+      Die Vorschau unterstützt HTML und CSS.
+      JavaScript im Editor wird in der Vorschau aus
+      Sicherheitsgründen nicht ausgeführt.
+    </p>
+
+    <p id="meldung" role="status"></p>
+  </main>
+
+  <script>
+    const editor = document.getElementById("editor");
+    const vorschau = document.getElementById("vorschau");
+    const download = document.getElementById("download");
+    const meldung = document.getElementById("meldung");
+
+    function aktualisiereVorschau() {
+      vorschau.srcdoc = editor.value;
+    }
+
+    editor.addEventListener("input", function () {
+      aktualisiereVorschau();
+      meldung.textContent = "";
+    });
+
+    download.addEventListener("click", function () {
+      if (editor.value.trim() === "") {
+        meldung.textContent = "Bitte gib zuerst HTML-Code ein.";
+        editor.focus();
+        return;
+      }
+
+      const datei = new Blob([editor.value], {
+        type: "text/html;charset=utf-8"
+      });
+
+      const url = URL.createObjectURL(datei);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "index.html";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+
+      meldung.textContent = "Der Download wurde angefordert.";
+    });
+
+    aktualisiereVorschau();
+  </script>
+</body>
 </html>
-<h1>Probiere hier deine Programmierkentnisse:</h1>
-<textarea id="editor" rows="10" cols="40"
-  placeholder="Schreibe hier deinen HTML-Code"></textarea>
-
-<iframe id="vorschau" sandbox></iframe>
-
-<script>
-  const editor = document.getElementById("editor");
-  const vorschau = document.getElementById("vorschau");
-
-  editor.addEventListener("input", function () {
-    vorschau.srcdoc = editor.value;
-  });
-</script>
